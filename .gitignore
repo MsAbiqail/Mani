@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+!.env.example
+.manifest
+.coverage
+.pytest_cache/
+mani.db
+*.db
+data/
+uploads/
+.venv

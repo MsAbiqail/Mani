@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MANI</title>
+    <meta name="theme-color" content="#f4f3ed" />
+    <link rel="icon" type="image/svg+xml" href="/static/mani-mark.svg" />
+    <link rel="stylesheet" href="/static/styles.css?v=transaction-frequency-1" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="top-nav">
+        <div class="nav-inner">
+          <a class="brand" href="#" data-view="dashboard" aria-label="Go to dashboard">
+            <img class="brand-symbol" src="/static/mani-mark.svg" alt="" />
+            <span class="brand-wordmark">MANI</span>
+          </a>
+
+          <button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="primaryNavigation">
+            Menu
+          </button>
+
+          <nav class="primary-nav" id="primaryNavigation" aria-label="Main navigation">
+            <button class="nav-item active" data-view="dashboard" type="button">Dashboard</button>
+            <button class="nav-item" data-view="transactions" type="button">Transactions</button>
+            <button class="nav-item" data-view="accounts" type="button">My Money</button>
+            <button class="nav-item" data-view="budgets" type="button">Budgets</button>
+            <button class="nav-item" data-view="goals" type="button">Savings</button>
+            <button class="nav-item" data-view="debts" type="button">Debts</button>
+            <button class="nav-item" data-view="bills" type="button">Bills &amp; Payments</button>
+            <button class="nav-item" data-view="reports" type="button">Reports</button>
+            <button class="nav-item" data-view="insights" type="button">Insights</button>
+            <button class="nav-item" data-view="receipts" type="button">Receipts</button>
+            <button class="nav-item" data-view="settings" type="button">Settings</button>
+            <div class="mobile-utility-links">
+              <button class="mobile-menu-link" data-view="chat" type="button">AI Assistant</button>
+              <button class="mobile-menu-link" data-view="notifications" type="button">Notifications</button>
+              <div class="mobile-account-summary">
+                <span class="eyebrow">ACCOUNT</span>
+                <strong id="mobileAccountName">Sign in to MANI</strong>
+                <span id="mobileAccountEmail"></span>
+              </div>
+              <button class="mobile-menu-link" type="button" data-theme-toggle>Use dark theme</button>
+              <button class="mobile-menu-link danger" id="mobileLogoutButton" type="button">Sign out</button>
+            </div>
+          </nav>
+
+          <div class="utility-nav">
+            <button class="utility-link" type="button" aria-label="Notifications" data-view="notifications">
+              <span class="utility-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M12 2.75a5.25 5.25 0 0 1 5.25 5.25v3.19l1.42 3.62A1 1 0 0 1 17.7 16h-11.4a1 1 0 0 1-.97-1.19l1.42-3.62V8A5.25 5.25 0 0 1 12 2.75Zm0 18.5a2.75 2.75 0 0 1-2.74-2.5h5.48A2.75 2.75 0 0 1 12 21.25Z"/></svg>
+              </span>
+              <span class="utility-label">Notifications</span>
+              <span class="notification-count" id="notificationCount" hidden>0</span>
+            </button>
+
+            <button class="utility-link assistant-trigger" data-view="chat" type="button">
+              <span>AI Assistant</span>
+            </button>
+
+            <div class="profile-menu">
+              <button class="profile-button" type="button" aria-label="User profile menu">
+                <span class="avatar" id="profileInitials">M</span>
+                <span class="profile-name" id="profileName">Account</span>
+                <span class="profile-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="profile-dropdown" role="menu" aria-label="Profile menu">
+                <div class="account-summary">
+                  <strong id="accountSummaryName">Your account</strong>
+                  <span id="accountEmail">Sign in to MANI</span>
+                </div>
+                <button type="button" class="dropdown-item" data-theme-toggle role="menuitem">Use dark theme</button>
+                <button type="button" class="dropdown-item danger" id="logoutButton" role="menuitem">Sign out</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-panel">
+        <header class="page-header">
+          <div class="page-header-copy">
+            <p class="eyebrow">Financial overview</p>
+            <h2 id="pageTitle">Dashboard</h2>
+          </div>
+          <div class="topbar-actions">
+            <span class="status-pill">Secure</span>
+          </div>
+        </header>
+
+        <section id="authSection" class="panel auth-panel">
+          <div class="auth-container">
+            <div>
+              <p class="eyebrow">Welcome</p>
+              <h3>Track income, expenses, budgets and savings.</h3>
+            </div>
+            <form id="authForm" class="stacked-form">
+              <input id="fullName" type="text" placeholder="Full name" autocomplete="name" />
+              <input id="loginEmail" type="text" placeholder="Email or mobile number (+254...)" autocomplete="username" required />
+              <input id="loginPassword" type="password" placeholder="Password" required />
+              <input id="verificationCode" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit verification code" pattern="[0-9]{6}" maxlength="6" hidden />
+              <p id="authStatus" role="status" aria-live="polite" hidden></p>
+              <div class="button-row">
+                <button type="submit" class="primary-button">Create account</button>
+                <button type="button" id="loginToggle" class="secondary-button">Use existing account</button>
+                <button type="button" id="resendCodeButton" class="secondary-button" hidden>Resend verification code</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section id="dashboardView" class="view active">
+          <div class="dashboard-period">
+            <p class="eyebrow">MONTHLY CASH FLOW</p>
+            <strong id="dashboardPeriod">Current month</strong>
+          </div>
+          <div id="summaryCards" class="summary-grid"></div>
+          <p id="monthComparison" class="comparison-note"></p>
+          <div class="panel availability-panel">
+            <div>
+              <p class="eyebrow">AVAILABLE TO SPEND</p>
+              <h3 id="availableToSpendTitle">Not calculated</h3>
+              <p id="availableToSpendReason"></p>
+            </div>
+          </div>
+          <div class="dashboard-visuals">
+            <div class="panel cashflow-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">6-MONTH TREND</p>
+                  <h3>Cash flow</h3>
+                </div>
+                <div class="chart-key" aria-label="Chart legend">
+                  <span><i class="key-dot income"></i>Income</span>
+                  <span><i class="key-dot expense"></i>Expenses</span>
+                </div>
+              </div>
+              <div id="cashFlowChart" class="cashflow-chart" role="img" aria-label="Six month income and expense chart"></div>
+            </div>
+            <div class="panel spending-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">THIS MONTH</p>
+                  <h3>Spending by category</h3>
+                </div>
+              </div>
+              <div class="spending-visual">
+                <div id="spendingDonut" class="spending-donut" role="img" aria-label="Expense category breakdown"></div>
+                <div id="spendingLegend" class="spending-legend"></div>
+              </div>
+            </div>
+          </div>
+          <div class="content-grid two-column">
+            <div class="panel">
+              <h3>Budget progress</h3>
+              <div id="budgetRows" class="list-stack"></div>
+            </div>
+            <div class="panel">
+              <h3>Savings goals</h3>
+              <div id="goalRows" class="list-stack"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="transactionsView" class="view">
+          <div class="panel">
+            <h3>Add transaction</h3>
+            <form id="transactionForm" class="stacked-form compact-form">
+              <select id="txType">
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+              <input id="txCategory" type="text" placeholder="Category" />
+              <input id="txAmount" type="number" step="0.01" placeholder="Amount" />
+              <input id="txDescription" type="text" placeholder="Description" />
+              <select id="txAccount"><option value="">No account selected</option></select>
+              <select id="txRecurring">
+                <option value="once">One time</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly">Monthly</option>
+                <option value="annual">Annual</option>
+                <option value="custom">Other (specify frequency)</option>
+              </select>
+              <div id="customFrequencyField" hidden>
+                <label for="txCustomFrequency">Specify frequency</label>
+                <input id="txCustomFrequency" type="text" maxlength="80" placeholder="e.g. Every 2 weeks" />
+              </div>
+              <button type="submit" class="primary-button">Save transaction</button>
+            </form>
+          </div>
+          <div class="panel">
+            <h3>Recent transactions</h3>
+            <div id="transactionList" class="list-stack"></div>
+          </div>
+        </section>
+
+        <section id="accountsView" class="view">
+          <div class="content-grid two-column">
+            <div class="panel">
+              <h3>Add financial account</h3>
+              <form id="accountForm" class="stacked-form compact-form">
+                <input id="newAccountName" type="text" placeholder="Account name" required />
+                <select id="accountType">
+                  <option value="cash">Cash</option>
+                  <option value="mpesa">M-Pesa</option>
+                  <option value="bank">Bank</option>
+                  <option value="savings">Savings</option>
+                  <option value="other">Other</option>
+                </select>
+                <input id="accountOpeningBalance" type="number" min="0" step="0.01" value="0" />
+                <button type="submit" class="primary-button">Create account</button>
+              </form>
+            </div>
+            <div class="panel">
+              <h3>Account balances</h3>
+              <div id="accountList" class="list-stack"></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Transfer between accounts</h3>
+            <form id="transferForm" class="stacked-form compact-form">
+              <select id="transferFrom" required></select>
+              <select id="transferTo" required></select>
+              <input id="transferAmount" type="number" min="0.01" step="0.01" placeholder="Amount (KSh)" required />
+              <input id="transferDescription" type="text" placeholder="Description" value="Account transfer" />
+              <button type="submit" class="secondary-button">Transfer money</button>
+            </form>
+          </div>
+        </section>
+
+        <section id="budgetsView" class="view">
+          <div class="panel">
+            <h3>Create a spending budget</h3>
+            <form id="budgetForm" class="stacked-form compact-form">
+              <label for="budgetCategory">Category</label>
+              <input id="budgetCategory" type="text" placeholder="e.g. Food" required />
+              <label for="budgetLimit">Spending limit (KSh)</label>
+              <input id="budgetLimit" type="number" min="0.01" step="0.01" placeholder="Budget amount" required />
+              <label for="budgetPeriod">Budget period</label>
+              <select id="budgetPeriod" required>
+                <option value="monthly">Monthly · resets each calendar month</option>
+                <option value="annual">Annual · resets each calendar year</option>
+              </select>
+              <fieldset class="reminder-options">
+                <legend>When should MANI remind you before the period ends?</legend>
+                <label><input type="checkbox" name="budgetReminder" value="14" /> 14 days before</label>
+                <label><input type="checkbox" name="budgetReminder" value="7" checked /> 7 days before</label>
+                <label><input type="checkbox" name="budgetReminder" value="3" checked /> 3 days before</label>
+                <label><input type="checkbox" name="budgetReminder" value="1" checked /> 1 day before</label>
+                <label><input type="checkbox" name="budgetReminder" value="0" /> On the final day</label>
+              </fieldset>
+              <button type="submit" class="primary-button">Save budget</button>
+            </form>
+          </div>
+          <div class="panel">
+            <h3>Spending progress</h3>
+            <p class="form-hint">Monthly and annual budgets repeat by calendar period. Enter spending below or add a matching expense transaction to update progress. Reminder notices appear in MANI; payments are not initiated.</p>
+            <div id="budgetList" class="list-stack"></div>
+          </div>
+        </section>
+
+        <section id="goalsView" class="view">
+          <div class="panel">
+            <h3>Create savings goal</h3>
+            <form id="goalForm" class="stacked-form compact-form">
+              <label for="goalName">Goal name</label>
+              <input id="goalName" type="text" placeholder="e.g. Emergency fund" required />
+              <label for="goalTarget">Target amount (KSh)</label>
+              <input id="goalTarget" type="number" min="0.01" step="0.01" placeholder="Target amount" required />
+              <label for="goalCurrent">Amount already saved (KSh)</label>
+              <input id="goalCurrent" type="number" min="0" step="0.01" value="0" required />
+              <button type="submit" class="primary-button">Save goal</button>
+            </form>
+          </div>
+          <div class="panel">
+            <h3>Goal completion</h3>
+            <p class="form-hint">Update the saved amount as you contribute. The progress bar fills toward your target.</p>
+            <div id="goalList" class="list-stack"></div>
+          </div>
+        </section>
+
+        <section id="debtsView" class="view">
+          <div class="panel">
+            <h3>Add debt</h3>
+            <form id="debtForm" class="stacked-form compact-form">
+              <input id="debtName" type="text" placeholder="Debt name" required />
+              <select id="debtType">
+                <option value="personal">Personal loan</option>
+                <option value="bank">Bank loan</option>
+                <option value="mobile">Mobile loan</option>
+                <option value="credit_card">Credit card</option>
+                <option value="informal">Informal borrowing</option>
+                <option value="other">Other</option>
+              </select>
+              <input id="debtOriginal" type="number" min="0.01" step="0.01" placeholder="Original principal (KSh)" required />
+              <input id="debtOutstanding" type="number" min="0" step="0.01" placeholder="Outstanding principal (KSh)" required />
+              <input id="debtInterest" type="number" min="0" step="0.01" placeholder="Annual interest rate (%)" value="0" />
+              <input id="debtMinimum" type="number" min="0" step="0.01" placeholder="Minimum repayment (KSh)" value="0" />
+              <button type="submit" class="primary-button">Save debt</button>
+            </form>
+          </div>
+          <div class="panel">
+            <h3>Outstanding debts</h3>
+            <div id="debtList" class="list-stack"></div>
+          </div>
+        </section>
+
+        <section id="billsView" class="view">
+          <div class="panel">
+            <h3>Add bill or payment commitment</h3>
+            <form id="billForm" class="stacked-form compact-form">
+              <input id="billName" type="text" placeholder="Bill name" required />
+              <input id="billAmount" type="number" min="0.01" step="0.01" placeholder="Amount (KSh)" required />
+              <input id="billDueDate" type="datetime-local" required />
+              <input id="billCategory" type="text" placeholder="Category" value="Utilities" />
+              <select id="billRecurrence">
+                <option value="once">One time</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly">Monthly</option>
+                <option value="annual">Annual</option>
+              </select>
+              <select id="billAccount"><option value="">No account selected</option></select>
+              <button type="submit" class="primary-button">Save bill</button>
+            </form>
+          </div>
+          <div class="panel">
+            <h3>Upcoming and recorded bills</h3>
+            <div id="billList" class="list-stack"></div>
+          </div>
+        </section>
+
+        <section id="reportsView" class="view">
+          <div class="panel">
+            <h3>Reports</h3>
+            <div class="button-row">
+              <label for="reportStartDate">From</label>
+              <input id="reportStartDate" type="date" />
+              <label for="reportEndDate">To</label>
+              <input id="reportEndDate" type="date" />
+              <button class="secondary-button report-download" type="button" data-format="csv">Download CSV</button>
+              <button class="secondary-button report-download" type="button" data-format="xlsx">Download Excel</button>
+              <button class="secondary-button report-download" type="button" data-format="pdf">Download PDF</button>
+            </div>
+            <p id="reportDownloadStatus" class="form-hint" aria-live="polite"></p>
+            <div id="reportSummary" class="report-stack"></div>
+          </div>
+        </section>
+
+        <section id="receiptsView" class="view">
+          <div class="panel">
+            <h3>Upload receipt</h3>
+            <form id="receiptForm" class="stacked-form compact-form">
+              <input id="receiptFile" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" required />
+              <button type="submit" class="primary-button">Upload and extract</button>
+            </form>
+            <div id="receiptExtraction" class="list-stack"></div>
+          </div>
+          <div class="panel">
+            <h3>Receipt history</h3>
+            <div id="receiptList" class="list-stack"></div>
+          </div>
+        </section>
+
+        <section id="settingsView" class="view">
+          <div class="panel">
+            <h3>Notification preferences</h3>
+            <form id="notificationPreferenceForm" class="stacked-form compact-form">
+              <label><input type="checkbox" name="upcoming_bills" /> Upcoming bill reminders</label>
+              <label><input type="checkbox" name="budget_thresholds" /> Budget threshold alerts</label>
+              <label><input type="checkbox" name="savings_milestones" /> Savings milestone alerts</label>
+              <label><input type="checkbox" name="ai_recommendations" /> AI recommendations</label>
+              <button type="submit" class="primary-button">Save preferences</button>
+            </form>
+          </div>
+        </section>
+
+        <section id="insightsView" class="view">
+          <div id="insightSummary" class="insight-summary"></div>
+          <div class="panel">
+            <p class="eyebrow">BASED ON YOUR RECORDS</p>
+            <h3>What stands out</h3>
+            <div id="insightList" class="insight-list"></div>
+          </div>
+        </section>
+
+        <section id="notificationsView" class="view">
+          <div class="panel">
+            <p class="eyebrow">NOTIFICATIONS</p>
+            <h3>Budget reminders</h3>
+            <p class="form-hint">Reminders are based on your selected dates and budget progress. They appear here when you visit MANI; no payments are made automatically.</p>
+            <div id="notificationList" class="list-stack" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section id="chatView" class="view">
+          <div class="panel chat-panel">
+            <div class="assistant-heading">
+              <img src="/static/mani-mark.svg" alt="" />
+              <div>
+                <p class="eyebrow">YOUR FINANCIAL COMPANION</p>
+                <h3>Mani Assistant</h3>
+              </div>
+            </div>
+            <div id="chatMessages" class="chat-messages"></div>
+            <form id="chatForm" class="chat-form">
+              <input id="chatInput" type="text" placeholder="Ask about your finances" />
+              <button type="submit" class="primary-button">Send</button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/app.js?v=transaction-frequency-1"></script>
+  </body>
+</html>
